@@ -58,15 +58,15 @@ public class BookingController {
         form.addRow(7, new Label("Appointment Time:"), timeBox);
         form.add(new HBox(10, bookButton, viewButton), 1, 8);
 
-        table.getColumns().add(column("ID", p -> p.getBookingId()));
-        table.getColumns().add(column("Customer ID", p -> p.getCustomerId()));
-        table.getColumns().add(column("Name", p -> p.getCustomerName()));
-        table.getColumns().add(column("Phone", p -> p.getPhoneNumber()));
-        table.getColumns().add(column("Registration", p -> p.getVehicleRegistration()));
-        table.getColumns().add(column("Vehicle", p -> p.getVehicleModel()));
-        table.getColumns().add(column("Service", p -> p.getServiceType()));
-        table.getColumns().add(column("Date", p -> p.getAppointmentDate()));
-        table.getColumns().add(column("Time", p -> p.getAppointmentTime()));
+        table.getColumns().add(column("ID", ServiceBooking::getBookingId));
+        table.getColumns().add(column("Customer ID", ServiceBooking::getCustomerId));
+        table.getColumns().add(column("Name", ServiceBooking::getCustomerName));
+        table.getColumns().add(column("Phone", ServiceBooking::getPhoneNumber));
+        table.getColumns().add(column("Registration", ServiceBooking::getVehicleRegistration));
+        table.getColumns().add(column("Vehicle", ServiceBooking::getVehicleModel));
+        table.getColumns().add(column("Service", ServiceBooking::getServiceType));
+        table.getColumns().add(column("Date", ServiceBooking::getAppointmentDate));
+        table.getColumns().add(column("Time", ServiceBooking::getAppointmentTime));
         table.setPlaceholder(new Label("No bookings to show."));
 
         bookButton.setOnAction(e -> handleBook());
@@ -116,7 +116,7 @@ public class BookingController {
 
     private void loadBookings(String successMessage) {
         runAsync("Loading bookings...",
-                () -> service.getBookings(),
+                service::getBookings,
                 bookings -> {
                     table.setItems(FXCollections.observableArrayList(bookings));
                     setStatus(successMessage, "green");
